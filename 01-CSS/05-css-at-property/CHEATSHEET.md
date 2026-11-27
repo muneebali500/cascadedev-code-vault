@@ -1,9 +1,9 @@
 # Native CSS `@property` Cheat Sheet & Quick Reference
 
-> **Series**: Modern CSS Snippets • Episode 06  
+> **Series**: Modern CSS Snippets • Episode 05  
 > **Channel**: CascadeDev (`@cascadedev`)  
 > **Code Vault**: `https://github.com/muneebali500/cascadedev-code-vault`  
-> **YouTube Video**: [Watch Episode 06 on YouTube](https://www.youtube.com/watch?v=FjP3Dv2cArk)  
+> **YouTube Video**: [Watch Episode 05 on YouTube](https://www.youtube.com/watch?v=FjP3Dv2cArk)  
 > **Browser Support**: Baseline Supported Across Google Chrome 85+, Microsoft Edge 85+, Apple Safari 16.4+, and Mozilla Firefox 128+!
 
 ---
