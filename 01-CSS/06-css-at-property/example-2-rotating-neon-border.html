@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Example 2 — Rotating Neon Conic Border With @property --angle</title>
+  <style>
+    /* ==========================================================================
+       EPISODE 06 — EXAMPLE #2: ROTATING NEON BORDER (PURE CSS @property)
+       CascadeDev (@cascadedev)
+
+       Without @property, CSS cannot count between 0deg and 360deg inside
+       conic-gradient(). Registering syntax: '<angle>' animates all 360 steps!
+       ========================================================================== */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #070B14;
+      color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .pricing-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      text-align: center;
+    }
+
+    /* 1. Register --angle as a real <angle> type */
+    @property --angle {
+      syntax: '<angle>';
+      inherits: false;
+      initial-value: 0deg;
+    }
+
+    /* 2. Clip inner dark surface to padding-box and conic-gradient to border-box */
+    .glow-card {
+      width: 400px;
+      padding: 48px 32px;
+      border-radius: 26px;
+      border: 4px solid transparent;
+      background:
+        linear-gradient(#090D1A 0 0) padding-box,
+        conic-gradient(from var(--angle), #090D1A 55%, #38BDF8 74%, #C084FC 88%, #34D399 100%) border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 0 48px rgba(168, 85, 247, 0.38), 0 22px 50px rgba(0, 0, 0, 0.7);
+      animation: spin 3s linear infinite;
+    }
+
+    /* 3. Animate --angle cleanly from 0deg to 360deg */
+    @keyframes spin {
+      to {
+        --angle: 360deg;
+      }
+    }
+
+    .tier-label {
+      font-size: 15px;
+      font-weight: 900;
+      color: #C084FC;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .price {
+      font-size: 48px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .status-pill {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #34D399;
+      background-color: rgba(52, 211, 153, 0.14);
+      border: 1.5px solid #34D399;
+      padding: 8px 18px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <section class="pricing-wrap">
+    <div class="glow-card">
+      <span class="tier-label">PRO MEMBERSHIP</span>
+      <div class="price">$29/mo</div>
+      <div class="status-pill">✓ 60fps Pure CSS Neon Spin</div>
+    </div>
+  </section>
+</body>
+</html>

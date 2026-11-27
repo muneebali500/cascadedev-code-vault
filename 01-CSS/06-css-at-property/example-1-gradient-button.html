@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Example 1 — Smooth Gradient Hover With @property --color</title>
+  <style>
+    /* ==========================================================================
+       EPISODE 06 — EXAMPLE #1: SMOOTH GRADIENT HOVER (PURE CSS @property)
+       CascadeDev (@cascadedev)
+
+       Without @property, CSS treats --color as plain text, so hover snaps
+       in 1 frame. Registering syntax: '<color>' unlocks smooth 60fps blending!
+       ========================================================================== */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #070B14;
+      color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .hero-card {
+      max-width: 560px;
+      width: 100%;
+      background-color: #0F172A;
+      border: 2px solid rgba(56, 189, 248, 0.35);
+      border-radius: 26px;
+      padding: 48px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .badge {
+      background-color: rgba(52, 211, 153, 0.15);
+      border: 1.5px solid #34D399;
+      color: #34D399;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    p {
+      font-size: 16px;
+      color: #94A3B8;
+      line-height: 1.55;
+    }
+
+    /* 1. Register --color as a real <color> type */
+    @property --color {
+      syntax: '<color>';
+      inherits: false;
+      initial-value: #A855F7;
+    }
+
+    /* 2. Transition the custom property directly inside linear-gradient() */
+    .hero-btn {
+      padding: 22px 46px;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      background: linear-gradient(135deg, #38BDF8, var(--color));
+      color: #FFFFFF;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(168, 85, 247, 0.38);
+      transition: --color 0.5s ease, transform 0.25s ease, box-shadow 0.5s ease;
+    }
+
+    /* 3. Hover smoothly interpolates #A855F7 -> #34D399 */
+    .hero-btn:hover {
+      --color: #34D399;
+      transform: scale(1.05);
+      box-shadow: 0 16px 42px rgba(52, 211, 153, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <main class="hero-card">
+    <div class="badge">Example 1 • @property &lt;color&gt;</div>
+    <h1>Smooth CSS Gradient Hover</h1>
+    <p>Hover over the button below to watch <code>--color</code> blend smoothly from purple to emerald with zero JavaScript.</p>
+    <button class="hero-btn">🚀 Get Started Free</button>
+  </main>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>60s Coding Challenge — Smooth @property Spotlight Glow</title>
+  <style>
+    /* ==========================================================================
+       60-SECOND MODERN CSS CHALLENGE: NATIVE CSS @property
+       Episode 06 • CascadeDev (@cascadedev)
+
+       GOAL:
+       Currently, hovering over .spotlight-card causes --spot-x to jump from 20%
+       to 80% with an ugly instant snap, because standard CSS custom properties
+       cannot be interpolated by transition!
+
+       YOUR TASK:
+       Register --spot-x as a percentage custom property with @property so that
+       the transition smoothly glides the radial spotlight across the card!
+
+       WATCH EXPLAINER VIDEO:
+       https://www.youtube.com/watch?v=FjP3Dv2cArk
+
+       DROP YOUR SOLUTION IN THE YOUTUBE COMMENTS TO GET PINNED IN THE HALL OF FAME!
+       ========================================================================== */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #070B14;
+      color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justifyContent: center;
+      padding: 40px 20px;
+    }
+
+    .challenge-container {
+      max-width: 680px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      text-align: center;
+    }
+
+    .badge {
+      background-color: rgba(253, 224, 71, 0.15);
+      border: 1.5px solid #FDE047;
+      color: #FDE047;
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 6px 16px;
+      borderRadius: 999px;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    p.subtitle {
+      font-size: 18px;
+      color: #94A3B8;
+      max-width: 540px;
+      line-height: 1.5;
+    }
+
+    /* --------------------------------------------------------------------------
+       TODO: WRITE YOUR @property REGISTRATION BELOW!
+       Hint:
+       @property --spot-x {
+         syntax: '...';
+         inherits: ...;
+         initial-value: ...;
+       }
+       -------------------------------------------------------------------------- */
+
+    :root {
+      --spot-x: 20%;
+    }
+
+    .spotlight-card {
+      width: 100%;
+      height: 260px;
+      border-radius: 24px;
+      background: radial-gradient(
+        circle 220px at var(--spot-x) 50%,
+        rgba(56, 189, 248, 0.5) 0%,
+        rgba(168, 85, 247, 0.25) 40%,
+        #0F172A 75%
+      );
+      border: 2px solid rgba(56, 189, 248, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justifyContent: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      transition: --spot-x 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s ease;
+    }
+
+    .spotlight-card:hover {
+      --spot-x: 80%;
+      transform: scale(1.02);
+      border-color: #38BDF8;
+      box-shadow: 0 20px 50px rgba(56, 189, 248, 0.3);
+    }
+
+    .card-title {
+      font-size: 28px;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.5px;
+    }
+
+    .card-hint {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 15px;
+      color: #FDE047;
+      background-color: rgba(253, 224, 71, 0.12);
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(253, 224, 71, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="challenge-container">
+    <div class="badge">60-Second CSS Challenge</div>
+    <h1>Hover the Card Below!</h1>
+    <p class="subtitle">Notice how the spotlight snaps instantly. Register <code>--spot-x</code> with <code>@property</code> to make it glide smoothly at 60fps!</p>
+
+    <div class="spotlight-card">
+      <div class="card-title">Radial Spotlight Glow</div>
+      <div class="card-hint">Hover to Test: Current State = Instant Snap ⚠️</div>
+    </div>
+  </div>
+</body>
+</html>
